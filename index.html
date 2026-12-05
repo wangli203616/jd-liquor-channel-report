@@ -1,0 +1,786 @@
+<title>京东白酒渠道图谱</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=Roboto+Mono:wght@400;500&display=swap">
+<style>
+/* 设计计划
+   色彩：纸白底 + 墨蓝黑字 + 朱砂红作为唯一强调色（数据、警示）
+   字体：Noto Serif SC 标题 / Noto Sans SC 正文 / Roboto Mono 数字
+   布局：单栏 980px，章节编号 + 数据条，表格可横向滚动
+*/
+:root {
+  --bg: #F7F8FA;
+  --surface: #FFFFFF;
+  --surface-2: #F1F3F6;
+  --ink: #14181F;
+  --muted: #5C6472;
+  --faint: #8B93A1;
+  --line: #E2E6EC;
+  --line-strong: #CBD2DB;
+  --accent: #A8122B;
+  --accent-soft: #FBEAEC;
+  --accent-ink: #7C0D20;
+  --good: #1F6B4A;
+  --good-soft: #E7F2EC;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1216;
+    --surface: #171B21;
+    --surface-2: #1E232A;
+    --ink: #E8EBEF;
+    --muted: #A2AAB7;
+    --faint: #7B8492;
+    --line: #2A3038;
+    --line-strong: #3A424C;
+    --accent: #E8607A;
+    --accent-soft: #331A20;
+    --accent-ink: #F28CA0;
+    --good: #6FBF95;
+    --good-soft: #16281F;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1216;
+  --surface: #171B21;
+  --surface-2: #1E232A;
+  --ink: #E8EBEF;
+  --muted: #A2AAB7;
+  --faint: #7B8492;
+  --line: #2A3038;
+  --line-strong: #3A424C;
+  --accent: #E8607A;
+  --accent-soft: #331A20;
+  --accent-ink: #F28CA0;
+  --good: #6FBF95;
+  --good-soft: #16281F;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 15.5px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 80px;
+}
+.num { font-family: "Roboto Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+/* ---------- 头部 ---------- */
+header.top {
+  padding-block: 56px 28px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: .14em;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+.kicker::before { content: ""; width: 22px; height: 1px; background: var(--accent); display: inline-block; }
+h1 {
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-weight: 700;
+  font-size: clamp(30px, 5.6vw, 46px);
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  margin: 0 0 14px;
+  text-wrap: balance;
+}
+.deck {
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 46em;
+  margin: 0;
+}
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin-top: 22px;
+  font-size: 12.5px;
+  color: var(--faint);
+}
+.meta-row b { color: var(--muted); font-weight: 500; }
+
+/* ---------- 关键数字 ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-block: 34px 10px;
+}
+.stat { background: var(--surface); padding: 20px 20px 18px; }
+.stat .v {
+  font-family: "Roboto Mono", monospace;
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.stat .v em { font-style: normal; font-size: 15px; color: var(--muted); margin-left: 2px; }
+.stat .k { font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+.stat.hot .v { color: var(--accent); }
+
+/* ---------- 章节 ---------- */
+section { margin-top: 64px; }
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+.sec-num {
+  font-family: "Roboto Mono", monospace;
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: .08em;
+  flex: none;
+  padding-top: 6px;
+}
+h2 {
+  font-family: "Noto Serif SC", serif;
+  font-size: clamp(21px, 3.2vw, 27px);
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 34px 0 12px;
+  letter-spacing: .01em;
+}
+p { margin: 0 0 14px; }
+.lead { font-size: 16.5px; color: var(--ink); }
+.muted { color: var(--muted); }
+.small { font-size: 13px; color: var(--muted); }
+
+/* ---------- 列表 ---------- */
+ol.findings { margin: 0; padding: 0; list-style: none; counter-reset: f; }
+ol.findings li {
+  counter-increment: f;
+  position: relative;
+  padding: 14px 0 14px 44px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+ol.findings li:first-child { border-top: 0; }
+ol.findings li::before {
+  content: counter(f, decimal-leading-zero);
+  position: absolute;
+  left: 0; top: 16px;
+  font-family: "Roboto Mono", monospace;
+  font-size: 12px;
+  color: var(--accent);
+}
+ol.findings b { font-weight: 700; }
+
+/* ---------- 表格 ---------- */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  margin: 18px 0 8px;
+  -webkit-overflow-scrolling: touch;
+}
+table { border-collapse: collapse; width: 100%; min-width: 660px; font-size: 13.5px; }
+th {
+  text-align: left;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: .05em;
+  color: var(--muted);
+  background: var(--surface-2);
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line-strong);
+  white-space: nowrap;
+}
+td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.n { font-family: "Roboto Mono", monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.hl { color: var(--accent); font-weight: 500; }
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  line-height: 1.6;
+  padding: 1px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.tag.zy { border-color: var(--accent); color: var(--accent); }
+.tag.pop { border-color: var(--good); color: var(--good); }
+
+/* ---------- 条形图 ---------- */
+.chart {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 22px 22px 18px;
+  margin: 18px 0;
+}
+.chart-title { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+.bar-row {
+  display: grid;
+  grid-template-columns: 74px 1fr 58px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.bar-row:last-child { margin-bottom: 0; }
+.bar-label { font-size: 13px; color: var(--ink); }
+.bar-track { height: 18px; background: var(--surface-2); position: relative; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--accent); }
+.bar-rest { position: absolute; top: 0; right: 0; height: 100%; background: var(--line); }
+.bar-val { font-family: "Roboto Mono", monospace; font-size: 13px; color: var(--accent); text-align: right; }
+
+/* ---------- 价格尺 ---------- */
+.scale { margin: 8px 0 26px; }
+.scale-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.scale-name { font-size: 14px; font-weight: 500; }
+.scale-note { font-size: 12.5px; color: var(--muted); }
+.scale-track {
+  position: relative;
+  height: 30px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.scale-band {
+  position: absolute; top: 7px; height: 16px;
+  background: var(--accent-soft);
+  border-left: 1px solid var(--accent);
+  border-right: 1px solid var(--accent);
+}
+.scale-mark {
+  position: absolute; top: 0; height: 30px; width: 2px;
+  background: var(--good);
+}
+.scale-mark::after {
+  content: attr(data-label);
+  position: absolute;
+  top: -18px; left: 50%; transform: translateX(-50%);
+  font-size: 10.5px;
+  color: var(--good);
+  white-space: nowrap;
+  font-family: "Roboto Mono", monospace;
+}
+.scale-axis {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Roboto Mono", monospace;
+  font-size: 10.5px;
+  color: var(--faint);
+  margin-top: 5px;
+}
+.legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 12px; color: var(--muted); margin-top: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 14px; height: 10px; display: inline-block; }
+
+/* ---------- 卡片 ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 20px 22px;
+  margin: 16px 0;
+}
+.card h4 { margin: 0 0 6px; font-size: 15px; }
+.card p:last-child { margin-bottom: 0; }
+
+.note {
+  border-left: 2px solid var(--accent);
+  background: var(--accent-soft);
+  padding: 14px 18px;
+  margin: 20px 0;
+  font-size: 14px;
+}
+.note b { color: var(--accent-ink); }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 720px) {
+  .two-col { grid-template-columns: 1fr; }
+  .bar-row { grid-template-columns: 66px 1fr 52px; }
+}
+
+footer {
+  margin-top: 72px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-strong);
+  font-size: 12.5px;
+  color: var(--faint);
+}
+footer ol { margin: 10px 0 0; padding-left: 18px; }
+footer li { margin-bottom: 5px; }
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+a:hover { border-bottom-color: var(--accent); }
+</style>
+
+<div class="page">
+<header class="top">
+  <div class="kicker">渠道研究 · 2026-12-05</div>
+  <h1>京东白酒渠道图谱</h1>
+  <p class="deck">五粮液、泸州老窖、郎酒、舍得在京东的店铺结构、在售 SKU 与销售规模。核心问题只有一个：这些酒，到底是谁在卖。</p>
+  <div class="meta-row">
+    <span><b>实盘抓取</b> 2026-12-05 京东登录态，每品牌前 60 个自然位</span>
+    <span><b>研究方式</b> 六路公开信源 + 前台数据交叉验证</span>
+    <span><b>数据性质</b> 已标注官方 / 媒体 / 第三方估算 / 推测</span>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat hot">
+    <div class="v">91–98<em>%</em></div>
+    <div class="k">四品牌前排链接中打「京东自营」标的比例</div>
+  </div>
+  <div class="stat">
+    <div class="v">500<em>亿</em></div>
+    <div class="k">2025 年京东酒类销售额量级，线上市占近 50%</div>
+  </div>
+  <div class="stat">
+    <div class="v">3–5<em>×</em></div>
+    <div class="k">财报「线上营收」与第三方统计全电商销售额的差距</div>
+  </div>
+  <div class="stat">
+    <div class="v">200–350<em>元</em></div>
+    <div class="k">普五八代单瓶在京东的倒挂幅度（出厂价 vs 到手价）</div>
+  </div>
+</div>
+
+<section>
+  <div class="sec-head"><span class="sec-num">01</span><h2>十句话结论</h2></div>
+  <ol class="findings">
+    <li><b>这四个品牌在京东，是「京东自营的生意」，不是「品牌自己卖的生意」。</b>实盘抓取的前排链接里，京东自营占 91%–98%。</li>
+    <li><b>品牌官方旗舰店存在，但只占货架边缘。</b>五粮液 49 条有效链接中官旗仅 2 条，泸州老窖 1 条，舍得 3 条。</li>
+    <li><b>经销商 POP 店在前排几乎不可见。</b>只剩银歌、半醉、实惠网这类专营店，单店 1–2 条链接。</li>
+    <li><b>「谁在卖」分三层：</b>货权在京东（自营，京东开票）→ 品牌自己开店（官旗，品牌主体开票）→ 经销商开店（专营/专卖，经销商开票）。前台曝光比约 9 : 0.5 : 0.5。</li>
+    <li><b>京东自营的货源不等于「京东自己进货」。</b>官方口径是「酒厂或酒厂委托的供货商」，实为酒厂直供 + 授权大商双轨。泸州老窖自营的供货与退货承接方是西藏聚量电子商务（新华都系）。</li>
+    <li><b>财报里的「线上营收」不能当京东销售额用，差 3–5 倍。</b>差额主要是经销商开的 POP 店，不进酒企线上科目。</li>
+    <li><b>价格全面倒挂。</b>普五到手 670–855 元（出厂 1,019）；国窖1573 到手 723–830 元（打款价 850）；青花郎20 到手 557–750 元（指导价 1,499）。</li>
+    <li><b>京东酒世界不是第四个卖货渠道，是线下加盟 + 即时零售的履约网络。</b>1,000 家店 2025 年仅 700 家续约，正转向「供应链合伙人」。</li>
+    <li><b>平台大盘：</b>2025 年京东酒类约 500 亿、线上市占近 50%、自营增速 40%+、用户 3,000 万+。京东从未发布白酒单品类 GMV。</li>
+    <li><b>想上京东，门槛不是「开个店」，是进自营采销的选品池。</b>POP 能开，但拿不到前排流量和百亿补贴位。</li>
+  </ol>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">02</span><h2>先把口径说清楚</h2></div>
+  <p class="lead">市面上流传的「京东白酒盘子」至少有四套数，彼此差一倍以上。不标口径的引用，基本都是错的。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>口径</th><th>2023</th><th>2025</th><th>谁在用</th><th>问题</th></tr></thead>
+      <tbody>
+        <tr><td>久谦中台</td><td class="n">271 亿</td><td class="n">—</td><td>券商、品牌方</td><td>样本与平台口径不一致</td></tr>
+        <tr><td>魔镜洞察</td><td class="n">341 亿</td><td class="n">—</td><td>品牌方、代运营</td><td>只覆盖可监测店铺</td></tr>
+        <tr><td>机构不明</td><td class="n">—</td><td class="n">418.5 亿 / 45%</td><td>媒体广泛转载</td><td>出处不可追溯</td></tr>
+        <tr><td>媒体「628 亿」</td><td class="n">—</td><td class="n">628 亿</td><td>媒体</td><td>疑把「酒水」误标「白酒」</td></tr>
+        <tr><td class="hl">京东官方</td><td class="n">—</td><td class="n hl">酒类 400–500 亿</td><td>京东超市</td><td>只说「酒类」，从不说「白酒」</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><b>最关键的一条：</b>财报口径 ≠ 平台口径。2024 年五粮液财报线上 44.04 亿，第三方统计其全电商品牌销售额 172.99 亿（3.9 倍）；泸州老窖 14.79 亿 vs 37.51 亿（2.5 倍）。差额来自经销商 POP 店。用财报数估京东销量，会系统性低估 3–5 倍。</div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">03</span><h2>京东卖酒的七种货架</h2></div>
+  <p>同样是「在京东买一瓶五粮液」，背后可能是七种完全不同的交易结构。区别在货权、开票主体和运营主体。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>货架</th><th>货权</th><th>开票主体</th><th>运营</th><th>前台标识</th><th>毛利 / 账期</th></tr></thead>
+      <tbody>
+        <tr><td><b>京东自营 1P</b></td><td>京东买断</td><td>京东</td><td>京东采销</td><td class="hl">京东自营</td><td>毛保 10–25%，账期 30–60 天</td></tr>
+        <tr><td><b>POP 品牌官旗</b></td><td>品牌</td><td>品牌电商主体</td><td>品牌或代运营</td><td>官方旗舰店</td><td>佣金 3–8%</td></tr>
+        <tr><td><b>POP 专卖 / 专营</b></td><td>经销商</td><td>经销商</td><td>经销商</td><td>专卖店 / 专营店</td><td>佣金 + 授权链</td></tr>
+        <tr><td><b>京东酒世界</b></td><td>加盟商</td><td>加盟主体</td><td>润京信息科技（江苏）</td><td>京东酒世界</td><td>线上佣金 + 线下差价</td></tr>
+        <tr><td><b>京东超市自营</b></td><td>京东</td><td>京东</td><td>京东超市</td><td>京东超市</td><td>同自营</td></tr>
+        <tr><td><b>秒送 / 小时达</b></td><td>门店</td><td>门店</td><td>1919 / 酒仙 / 华致</td><td>小时达</td><td>履约佣金</td></tr>
+        <tr><td><b>京喜通 / 新通路</b></td><td>经销商或京东</td><td>相应主体</td><td>京东 B 端</td><td>不对 C 端展示</td><td>B 端批发</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>自营的货到底从哪来</h3>
+  <p>京东官方只说一句：「酒厂，或酒厂委托的供货商。」比例从未披露。实际是三条路：厂直、授权大商供货、京东关联贸易主体（跨境与老酒）。</p>
+  <p class="small">可验证的细节：五粮液自营链接标题直接写「酒厂直供」；泸州老窖京东自营的退货承接方是西藏聚量——说明自营的最后一公里供应链未必由酒厂承担。</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">04</span><h2>谁在卖：实盘货架占比</h2></div>
+  <p class="lead">2026-12-05 登录态抓取，每个品牌取搜索结果前 60 个自然位，剔除广告位后的有效商品链接。判定依据是商品卡上的「自营」角标与店铺名。</p>
+
+  <div class="chart">
+    <div class="chart-title">前排商品链接中「京东自营」占比（有效链接数）</div>
+    <div class="bar-row">
+      <div class="bar-label">五粮液</div>
+      <div class="bar-track"><div class="bar-fill" style="width:94%"></div><div class="bar-rest" style="width:6%"></div></div>
+      <div class="bar-val">94% · 46/49</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">泸州老窖</div>
+      <div class="bar-track"><div class="bar-fill" style="width:98%"></div><div class="bar-rest" style="width:2%"></div></div>
+      <div class="bar-val">98% · 50/51</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">郎酒</div>
+      <div class="bar-track"><div class="bar-fill" style="width:91%"></div><div class="bar-rest" style="width:9%"></div></div>
+      <div class="bar-val">91% · 49/54</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">舍得</div>
+      <div class="bar-track"><div class="bar-fill" style="width:92%"></div><div class="bar-rest" style="width:8%"></div></div>
+      <div class="bar-val">92% · 48/52</div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--accent)"></i>京东自营</span>
+      <span><i style="background:var(--line)"></i>品牌官旗 / 经销商 POP</span>
+    </div>
+  </div>
+
+  <p class="small">这是「前排货架份额」，不是「GMV 份额」。但两者的方向高度一致：自营链接同时占据销量标签的高位，POP 链接普遍无「已售」标签或只有百位数。</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">05</span><h2>四品牌店铺地图</h2></div>
+
+  <h3>五粮液 · 11 家官方授权店，自营绝对主场</h3>
+  <p class="small">2026-06-04（618 前）官方声明口径。下表拆细为 13 行：2 个官方自营 + 1 个京东自营 + 8 个授权经销商店铺。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>店铺</th><th>类型</th><th>运营 / 供货主体</th><th>主营</th><th>价格带（元）</th></tr></thead>
+      <tbody>
+        <tr><td>五粮液官方旗舰店</td><td><span class="tag pop">品牌官旗</span></td><td>四川五粮液新零售管理有限公司</td><td>普五、1618、39 度、交杯、经典、生肖</td><td class="n">25–2,900</td></tr>
+        <tr><td>五粮液旗舰店</td><td><span class="tag pop">品牌官旗</span></td><td>五粮液新零售体系</td><td>普五、1618、礼盒</td><td class="n">700–2,000</td></tr>
+        <tr><td>五粮液京东自营旗舰店</td><td><span class="tag zy">京东自营</span></td><td>京东采销；厂直 / 授权大商供货</td><td>普五、39 度、1618、生肖、整箱</td><td class="n">600–5,200</td></tr>
+        <tr><td>五粮浓香官方旗舰店</td><td><span class="tag pop">系列酒官旗</span></td><td>五粮液浓香酒公司</td><td>五粮春、五粮醇、尖庄、五粮特曲</td><td class="n">25–400</td></tr>
+        <tr><td>五粮液酒类旗舰店</td><td><span class="tag">授权经销</span></td><td>经销商（未披露）</td><td>普五、系列酒</td><td class="n">50–1,500</td></tr>
+        <tr><td>五粮液白酒旗舰店</td><td><span class="tag">授权经销</span></td><td>经销商（未披露）</td><td>普五、礼盒</td><td class="n">700–2,000</td></tr>
+        <tr><td>五粮液陈年老酒馆</td><td><span class="tag">授权老酒</span></td><td>经销商（未披露）</td><td>年份普五、老酒</td><td class="n">1,000–6,800</td></tr>
+        <tr><td>五粮液华盛专卖店</td><td><span class="tag">授权专卖</span></td><td>华盛系</td><td>普五、1618、礼盒</td><td class="n">700–2,000</td></tr>
+        <tr><td>浙商糖酒酒水专营店</td><td><span class="tag">授权专营</span></td><td>浙商糖酒集团系</td><td>普五、整箱、系列酒</td><td class="n">600–5,200</td></tr>
+        <tr><td>中酒白酒专营店</td><td><span class="tag">授权专营</span></td><td>中酒网系</td><td>普五、1618、礼盒</td><td class="n">700–2,000</td></tr>
+        <tr><td>民酒网官方旗舰店</td><td><span class="tag">垂直酒商</span></td><td>民酒网</td><td>普五、系列酒、礼盒</td><td class="n">50–2,000</td></tr>
+        <tr><td>酒仙网官方旗舰店</td><td><span class="tag">垂直酒商</span></td><td>酒仙网</td><td>普五、1618、系列酒</td><td class="n">50–2,000</td></tr>
+        <tr><td>臻酒白酒专营店</td><td><span class="tag">授权专营</span></td><td>臻酒</td><td>普五、礼盒</td><td class="n">700–2,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">另：京东全球购自营旗舰店（跨境）售七代普五；京东酒世界约 1,200 店，普五 769 元、39 度支持 19 分钟即时配送。</p>
+
+  <h3>泸州老窖 · 1 自营 + 3 官旗，代运营是新华都系</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>店铺</th><th>类型</th><th>运营 / 供货主体</th><th>主营</th><th>价格带（元）</th></tr></thead>
+      <tbody>
+        <tr><td>泸州老窖官方京东自营旗舰店</td><td><span class="tag zy">京东自营</span></td><td>京东采销；供货与退货承接地<b>西藏聚量电子商务</b>（新华都系）</td><td>国窖1573、特曲、窖龄、头曲、二曲、高光、1952</td><td class="n">30–2,500</td></tr>
+        <tr><td>泸州老窖官方旗舰店</td><td><span class="tag pop">品牌官旗</span></td><td>泸州老窖电商公司（2026-09-30 注销）→ 新零售公司承接</td><td>全系</td><td class="n">60–1,500</td></tr>
+        <tr><td>国窖1573官方旗舰店</td><td><span class="tag pop">品牌官旗</span></td><td>同上</td><td>经典装、中国品味、鸿运568、生肖</td><td class="n">700–4,000</td></tr>
+        <tr><td>泸州老窖浓香官方旗舰店</td><td><span class="tag pop">品牌官旗</span></td><td>同上</td><td>特曲、窖龄、头曲、二曲、高光</td><td class="n">50–800</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">京东自营店粉丝近 2,700 万，约为其余三家官旗之和的两倍。新华都子公司久爱致和为泸州老窖代运营京东全系官旗，行业排名第三、会员超 1,900 万。四店积分与会员等级通用。</p>
+
+  <h3>郎酒 · 官旗 + 三大自营 + 约 15 家授权店</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>店铺</th><th>类型</th><th>主体</th><th>主营</th><th>价格带（元）</th></tr></thead>
+      <tbody>
+        <tr><td>郎酒官方旗舰店</td><td><span class="tag pop">品牌官旗</span></td><td>古蔺青花郎销售公司；2026-02 起电商 KA 移交古蔺郎酒电子商务公司</td><td>青花郎、红花郎、普郎、顺品郎、小郎酒</td><td class="n">20–5,600</td></tr>
+        <tr><td>青花郎官方旗舰店</td><td><span class="tag pop">品牌官旗</span></td><td>品牌方直营</td><td>青花郎20/30/50、青云郎、年份酒</td><td class="n">550–5,600</td></tr>
+        <tr><td>郎酒酱香旗舰店</td><td><span class="tag pop">品牌官旗</span></td><td>品牌方或授权服务商</td><td>青花郎、红花郎、普郎</td><td class="n">190–1,500</td></tr>
+        <tr><td>郎酒白酒京东自营旗舰店</td><td><span class="tag zy">京东自营</span></td><td>京东超市酒类部；品牌侧对接古蔺郎酒电商</td><td>青花郎、红花郎15/10、普郎</td><td class="n">20–1,500</td></tr>
+        <tr><td>郎酒京东自营旗舰店</td><td><span class="tag zy">京东自营</span></td><td>同上</td><td>同上</td><td class="n">20–1,500</td></tr>
+        <tr><td>郎酒收藏酒京东自营旗舰店</td><td><span class="tag zy">京东自营</span></td><td>京东 + 品牌老酒体系</td><td>年份青花郎、纪念酒</td><td class="n">700–5,000</td></tr>
+        <tr><td>授权专卖 / 专营约 15 家</td><td><span class="tag">POP 经销</span></td><td>久佳久、宜径通、购酒网、博酒汇、红之欣等</td><td>青花郎、红花郎、普郎</td><td class="n">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">2026-02-26 组织调整：撤销古蔺郎酒销售公司及事业部，改设 5 大销售公司 + 10 个销售区域，古蔺郎酒电子商务有限公司独立法人、自负盈亏，承接电商 KA（含京东）。武汉另有「青花郎 &amp; 京东酒世界」联名店。</p>
+
+  <h3>舍得 · 自营一家独大，官旗做首发</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>店铺</th><th>类型</th><th>主体</th><th>主营</th><th>价格带（元）</th></tr></thead>
+      <tbody>
+        <tr><td>沱牌舍得京东自营旗舰店</td><td><span class="tag zy">京东自营</span></td><td>京东零售；供货为舍得授权经销商（未公开）</td><td>品味舍得、智慧舍得、水晶舍得、舍之道、沱牌 T68/T88</td><td class="n">40–6,000</td></tr>
+        <tr><td>京东舍得旗舰店</td><td><span class="tag pop">品牌官旗</span></td><td>舍得酒业互联网营销公司（京东事业部，卢江龙）</td><td>舍得主品牌全系、礼盒、生肖</td><td class="n">300–6,000</td></tr>
+        <tr><td>京东沱牌舍得官方旗舰店</td><td><span class="tag pop">品牌官旗</span></td><td>同上</td><td>舍得 + 沱牌，含天子呼、舍不得、吞之乎</td><td class="n">40–13,999</td></tr>
+        <tr><td>沱牌官方旗舰店</td><td><span class="tag pop">品牌官旗</span></td><td>同上</td><td>沱牌曲酒、T68/T88、特曲、头曲、六粮</td><td class="n">30–400</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">法人主体四川沱牌舍得营销有限公司（舍得酒业全资）。公司口径：「电商平台均由公司直营、未外包。」2025-10-31 公告 528 家线上授权店，京东系在列含京东酒世界。京东是舍得新品首发阵地：2025-08-30 签首发战略协议，29 度「舍得自在」独家首发，36 小时 1.2 万单。</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">06</span><h2>在售 SKU 实盘</h2></div>
+  <div class="note"><b>口径：</b>「已售 X+」是京东对支付订单的区间化脱敏展示，非精确销量；同系列多链接常共享同一档位（多条普五链接均为「500万+」），<b>不可跨链接加总</b>。价格为首屏到手价，随促销波动。</div>
+
+  <h3>五粮液</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>SKU</th><th>规格</th><th>到手价</th><th>已售</th><th>店铺</th><th>渠道</th></tr></thead>
+      <tbody>
+        <tr><td>普五八代</td><td>52度 500ml 单瓶</td><td class="n">790</td><td class="n">500万+</td><td>五粮液京东自营旗舰店</td><td><span class="tag zy">自营 · 酒厂直供</span></td></tr>
+        <tr><td>普五八代</td><td>双瓶</td><td class="n">1,560</td><td class="n">500万+</td><td>五粮液京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>普五八代</td><td>原箱 6 瓶</td><td class="n">4,790</td><td class="n">500万+</td><td>五粮液京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>普五八代 22–26 年</td><td>双瓶</td><td class="n">1,560</td><td class="n">100万+</td><td>京东超市白酒自营专区</td><td><span class="tag zy">超市自营</span></td></tr>
+        <tr><td>普五八代 39 度</td><td>双瓶</td><td class="n">1,389.99</td><td class="n">100万+</td><td>京东超市白酒自营专区</td><td><span class="tag zy">超市自营</span></td></tr>
+        <tr><td>普五八代 2022 年</td><td>单瓶</td><td class="n">800</td><td class="n">100万+</td><td>五粮液陈年老酒京东自营专区</td><td><span class="tag zy">自营 · 老酒</span></td></tr>
+        <tr><td class="hl">普五八代（官旗）</td><td>双瓶</td><td class="n hl">1,640</td><td class="n">60万+</td><td>五粮液官方旗舰店</td><td><span class="tag pop">品牌官旗</span></td></tr>
+        <tr><td>普五八代（官旗）</td><td>整箱</td><td class="n">4,920</td><td class="n">60万+</td><td>五粮液官方旗舰店</td><td><span class="tag pop">品牌官旗</span></td></tr>
+        <tr><td>五粮液红钻</td><td>2 瓶礼盒</td><td class="n">529</td><td class="n">60万+</td><td>五粮浓香京东自营专区</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>七代普五</td><td>双瓶</td><td class="n">1,545</td><td class="n">30万+</td><td>京东全球购自营旗舰店</td><td><span class="tag zy">跨境自营</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">同一普五八代双瓶，京东自营 1,560 元，品牌官旗 1,640 元——自营便宜 80 元。官旗的定价功能是「锚」，自营负责出货。</p>
+
+  <h3>泸州老窖</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>SKU</th><th>规格</th><th>到手价</th><th>已售</th><th>店铺</th><th>渠道</th></tr></thead>
+      <tbody>
+        <tr><td>六年窖头曲</td><td>52度 500ml 单瓶</td><td class="n">84</td><td class="n">300万+</td><td>泸州老窖京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>六年窖头曲</td><td>6 瓶整箱</td><td class="n">438</td><td class="n">300万+</td><td>泸州老窖京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>六年窖珍品</td><td>双瓶</td><td class="n">168</td><td class="n">300万+</td><td>泸州老窖京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>头曲晶彩</td><td>6 瓶整箱</td><td class="n">527</td><td class="n">300万+</td><td>泸州老窖京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>特曲 60 版</td><td>52度 整箱</td><td class="n">2,733</td><td class="n">200万+</td><td>泸州老窖京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>特曲晶彩</td><td>52度 双瓶</td><td class="n">397.88</td><td class="n">200万+</td><td>泸州老窖京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>特曲 38 度</td><td>6 瓶</td><td class="n">1,700</td><td class="n">200万+</td><td>泸州老窖京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>柔和</td><td>52度 6 瓶</td><td class="n">169</td><td class="n">100万+</td><td>泸州老窖京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>窖龄 30 年</td><td>52度</td><td class="n">1,241.6</td><td class="n">40万+</td><td>泸州老窖京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">走量的是 84–530 元的口粮线（头曲、特曲）。国窖1573 不在自然位前排——高价单品靠品牌词搜索与店铺页承接，不靠自然位。</p>
+
+  <h3>郎酒</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>SKU</th><th>规格</th><th>到手价</th><th>已售</th><th>店铺</th><th>渠道</th></tr></thead>
+      <tbody>
+        <tr><td>郎牌郎酒</td><td>53度 礼盒</td><td class="n">284</td><td class="n">100万+</td><td>郎酒京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>郎牌郎酒</td><td>39度 整箱</td><td class="n">780</td><td class="n">100万+</td><td>郎酒京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>郎牌郎酒</td><td>53度 单瓶</td><td class="n">150</td><td class="n">100万+</td><td>郎酒京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>郎牌郎酒</td><td>53度 6 瓶</td><td class="n">840</td><td class="n">100万+</td><td>郎酒京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>酱香型</td><td>53度 4 瓶</td><td class="n">600</td><td class="n">100万+</td><td>郎酒京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>小郎酒经典</td><td>45度 6 瓶</td><td class="n">108</td><td class="n">80万+</td><td>郎酒白酒京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>小郎酒精酿</td><td>24 瓶</td><td class="n">432</td><td class="n">80万+</td><td>郎酒白酒京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>红花郎10（第五代）</td><td>双瓶</td><td class="n">500</td><td class="n">60万+</td><td>郎酒京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>红花郎10（第五代）</td><td>单瓶</td><td class="n">250</td><td class="n">60万+</td><td>郎酒京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">郎酒在京东的走量主力是普郎 + 小郎酒（108–840 元）。青花郎不在自然位前排——高价酱酒靠品牌搜索与礼赠场景。</p>
+
+  <h3>舍得</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>SKU</th><th>规格</th><th>到手价</th><th>已售</th><th>店铺</th><th>渠道</th></tr></thead>
+      <tbody>
+        <tr><td>舍得致敬大师</td><td>52度 100ml×3</td><td class="n">115</td><td class="n">30万+</td><td>沱牌舍得京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>舍得米兰</td><td>52度 100ml</td><td class="n">49.9</td><td class="n">30万+</td><td>沱牌舍得京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>舍得传承</td><td>52度 538ml×2 礼盒</td><td class="n">678</td><td class="n">20万+</td><td>沱牌舍得京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>舍之道</td><td>50度 500ml×2 礼盒</td><td class="n">299.99</td><td class="n">20万+</td><td>沱牌舍得京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>舍之道 天道升级版</td><td>52度 1100ml</td><td class="n">394</td><td class="n">20万+</td><td>沱牌舍得京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>品味舍得</td><td>52度 600ml×2</td><td class="n">787.9</td><td class="n">20万+</td><td>沱牌舍得京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>舍得天道</td><td>52度 500ml×2 礼盒</td><td class="n">359</td><td class="n">20万+</td><td>沱牌舍得京东自营旗舰店</td><td><span class="tag zy">自营</span></td></tr>
+        <tr><td>沱牌 T68 特级</td><td>50度 480ml×6</td><td class="n">410</td><td class="n">500+</td><td>京东酒世界小时达旗舰店</td><td><span class="tag">京东酒世界</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">舍得自营店的销量集中在 50–800 元的礼盒与小酒版；品味舍得（600ml×2，787.9 元）是主推正装。京东酒世界能查到沱牌 T68 在售，说明酒世界的白酒盘以中低价名酒为主。</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">07</span><h2>价格：全面倒挂，自营是低价锚</h2></div>
+  <p class="lead">横轴统一到 0–1,600 元。浅红色带是京东到手价区间，绿色竖线是出厂价或经销商打款价。线在带的右边，就是倒挂。</p>
+
+  <div class="chart">
+    <div class="scale">
+      <div class="scale-head">
+        <span class="scale-name">普五八代 52度 500ml</span>
+        <span class="scale-note">出厂 1,019 · 指导 1,499 · 到手 670–855</span>
+      </div>
+      <div class="scale-track">
+        <div class="scale-band" style="left:41.9%; width:11.6%"></div>
+        <div class="scale-mark" style="left:63.7%" data-label="出厂 1019"></div>
+        <div class="scale-mark" style="left:93.7%; background:var(--faint)" data-label="指导 1499"></div>
+      </div>
+      <div class="scale-axis"><span>0</span><span>400</span><span>800</span><span>1,200</span><span>1,600</span></div>
+    </div>
+
+    <div class="scale">
+      <div class="scale-head">
+        <span class="scale-name">国窖1573 52度 500ml</span>
+        <span class="scale-note">打款 850 · 到手 723–830</span>
+      </div>
+      <div class="scale-track">
+        <div class="scale-band" style="left:45.2%; width:6.7%"></div>
+        <div class="scale-mark" style="left:53.1%" data-label="打款 850"></div>
+      </div>
+      <div class="scale-axis"><span>0</span><span>400</span><span>800</span><span>1,200</span><span>1,600</span></div>
+    </div>
+
+    <div class="scale">
+      <div class="scale-head">
+        <span class="scale-name">青花郎20 53度 500ml</span>
+        <span class="scale-note">指导 1,499 · 到手 557–750</span>
+      </div>
+      <div class="scale-track">
+        <div class="scale-band" style="left:34.8%; width:12.1%"></div>
+        <div class="scale-mark" style="left:93.7%; background:var(--faint)" data-label="指导 1499"></div>
+      </div>
+      <div class="scale-axis"><span>0</span><span>400</span><span>800</span><span>1,200</span><span>1,600</span></div>
+    </div>
+
+    <div class="legend">
+      <span><i style="background:var(--accent-soft); border:1px solid var(--accent)"></i>京东到手价区间</span>
+      <span><i style="background:var(--good)"></i>出厂 / 打款价</span>
+      <span><i style="background:var(--faint)"></i>指导价</span>
+    </div>
+  </div>
+
+  <p><b>机制：</b>京东自营以「百亿补贴 + 自营低价」获取流量，品牌方无法直接改京东定价，只能通过停货、控量、罚款函、开箱返利、五码合一溯源等间接手段施压。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>时间</th><th>事件</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td class="n">2019</td><td>郎酒因 618 破价，拟对京东罚款 100 万（后撤回）</td><td>品牌方对自营低价的第一反应是「罚」</td></tr>
+        <tr><td class="n">2022-11</td><td>泸州老窖向京东发《暂停合作函》，停止供货</td><td>冲突升级到「断供」，后恢复</td></tr>
+        <tr><td class="n">2026</td><td>五粮液设 800 元底线、停货控量、清退 55 家客户</td><td>从「打平台」转向「管经销商」</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">08</span><h2>销售规模：三套口径分开看</h2></div>
+
+  <h3>财报口径（最硬，但覆盖全平台线上）</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>公司</th><th>2025 线上 / 电商</th><th>同比</th><th>占营收</th><th>2026 最新</th></tr></thead>
+      <tbody>
+        <tr><td>五粮液</td><td class="n">47.43 亿</td><td class="n">+7.70%</td><td class="n">—</td><td>2026H1 线上 33.14 亿</td></tr>
+        <tr><td>泸州老窖</td><td class="n">13.86 亿（新兴渠道）</td><td class="n">−6.34%</td><td class="n">5.39%</td><td>2026H1 9.17 亿（−1.64%），占比 8.76%</td></tr>
+        <tr><td>舍得酒业</td><td class="n">6.04 亿（电商）</td><td class="n">+35.46%</td><td class="n">—</td><td>Q1 2.34 亿；H1 3.98 亿（+18.4%）；前三季 5.0 亿（+11%）</td></tr>
+        <tr><td>郎酒</td><td class="n">未上市</td><td class="n">—</td><td class="n">—</td><td>无公开数据</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">舍得 2025 全年营收 44.19 亿元，同比 −17.51%（网传 −24.41% 有误）。电商逆势增长，是结构性亮点。泸州老窖 2026H1 线上仅 −1.64%，而线下 −38.61%，电商成了抗跌的一块。</p>
+
+  <h3>平台口径（京东侧，多为排名与增速）</h3>
+  <div class="two-col">
+    <div class="card">
+      <h4>京东超市 2025 浓香白酒成交额榜</h4>
+      <p class="small">五粮液 &gt; 泸州老窖 &gt; 洋河 &gt; 剑南春 &gt; 古井贡 &gt; 水井坊 &gt; 舍得 &gt; 牛栏山 &gt; 小糊涂仙 &gt; 伊力特</p>
+    </div>
+    <div class="card">
+      <h4>酱香榜 / 清香榜</h4>
+      <p class="small">酱香：茅台 &gt; 习酒 &gt; 郎酒<br>清香：汾酒 &gt; 牛栏山 &gt; 红星</p>
+    </div>
+  </div>
+  <p class="small">2026 年 618 与双11，京东酒类均 +25%；五粮液品牌 +15% / +13%；泸州老窖 +10%。双11 普五双瓶装榜第一，前二链接各售 5 万+ 件。</p>
+
+  <h3>第三方估算（唯一给出京东单平台金额的）</h3>
+  <ul>
+    <li>泸州老窖 2024 年京东平台 <b>17.40 亿元</b>，占其线上 <b>46.4%</b>（GMV 口径，与财报 13.86 亿差 2.7 倍，不可混用）。</li>
+    <li>五粮液京东占其线上比重官方未披露；按京东占白酒线上 45% 推测 <b>约 40–50%，即 19–24 亿/年</b>（推测）。</li>
+  </ul>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">09</span><h2>京东酒世界：不是渠道，是履约网络</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>维度</th><th>事实</th></tr></thead>
+      <tbody>
+        <tr><td>成立</td><td>2018-07，京东投资授权，润京信息科技（江苏）有限公司独家运营</td></tr>
+        <tr><td>模式</td><td>早期「无界零售」→ 2021 转「供应链为基础、门店为支撑」→ 2022 回购股权、直管直控加盟店</td></tr>
+        <tr><td>规模</td><td>2022-08 破 1,000 店，覆盖 34 个省级区域；2024 累计配送 1.2 亿+ 瓶，白酒占 60%+</td></tr>
+        <tr><td>2025 危机</td><td>约 1,000 店仅 700 家续约（70%）；前置仓项目失败；负责人刘俊 2026-01 离职，团队并入创新零售事业部，仅剩 70–80 人</td></tr>
+        <tr><td>2026 转向</td><td>「供应链合伙人」：放弃自建前置仓，履约外包京东物流 + 京喜通；聚焦 B 端餐饮批量与 PLUS 高净值客户</td></tr>
+        <tr><td>线上形态</td><td>「京东酒世界小时达旗舰店」，主打 29 分钟送达；SKU 以汾酒、习酒、沱牌、张裕、威士忌为主</td></tr>
+        <tr><td>与四品牌</td><td>五粮液约 1,200 店在售，普五 769 元、39 度 19 分钟达；郎酒有武汉「青花郎 &amp; 京东酒世界」联名店；舍得列入 528 家授权名单；泸州老窖 2023-10 签战略合作</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><b>判断：</b>酒世界对四品牌的意义是即时零售履约 + 线下价格标杆，不是走量主渠道。名酒标准品采购价没有优势，高毛利非标品又卖不动——这是 2025 年续约危机的根因。</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">10</span><h2>对上京东这件事的实操含义</h2></div>
+  <ol class="findings">
+    <li><b>先分清上哪种货架。</b>自营是京东采销选品，进的是采购池，不是招商池；POP 开店即可，但拿不到自营流量与补贴位。</li>
+    <li><b>自营的门槛是供货价、毛保、账期。</b>京东要 10–25% 毛利保护、30–60 天账期，还要稳定供货能力。</li>
+    <li><b>POP 官旗的真实作用是价格锚、品牌形象、新品首发，不是走量。</b>五粮液官旗比自营贵 80 元，就是锚。</li>
+    <li><b>经销商 POP 店已边缘化。</b>四品牌前排 91–98% 是自营，经销商店只剩长尾。想做量，必须进自营供货链。</li>
+    <li><b>价格倒挂是常态，不是异常。</b>若把「京东价不低于 X」写进合作条件，实际执行率很低。</li>
+    <li><b>京东酒世界适合即时零售与线下体验，不适合规模出货。</b>70% 的续约率已经说明问题。</li>
+  </ol>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">11</span><h2>单 SKU 销量怎么估</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>信号</th><th>可靠性</th><th>用法</th><th>误差</th></tr></thead>
+      <tbody>
+        <tr><td>商品页「已售 X+」</td><td>中</td><td>区间化脱敏的支付订单，套装按 1 件计</td><td>只能取区间中值</td></tr>
+        <tr><td>评价数</td><td>低–中</td><td>白酒评价率仅 4%–8%，换算 ×12–×25，不是网传的 ×10</td><td>±30–50%</td></tr>
+        <tr><td>评价数增速</td><td>中</td><td>连续监测看动销趋势，比绝对值可靠</td><td>趋势可用</td></tr>
+        <tr><td>京东联盟 inOrderCount30Days</td><td>高（有边界）</td><td>唯一官方数字字段，但只含联盟链接成交</td><td>低估</td></tr>
+        <tr><td>三法交叉</td><td>高</td><td>取交集区间</td><td>±30–50%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><b>三条红线：</b>不要用财报「线上营收」除平台份额倒推京东销售额；不要跨链接加总「已售」；不要把「已售 500万+」当成单 SKU 销量。</div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">12</span><h2>公开渠道确无的数据</h2></div>
+  <ol class="findings">
+    <li>京东白酒单品类 GMV——京东只披露「酒类」。</li>
+    <li>京东自营的厂直 : 经销商供货比例。</li>
+    <li>四个品牌在京东的单平台销售额——官方从未披露。</li>
+    <li>各 SKU 在京东的精确销量与评价数——「已售」已脱敏，需登录逐页抓取。</li>
+    <li>郎酒电商营收——未上市。</li>
+    <li>京东与各品牌的年度框架协议文本。</li>
+    <li>京东酒世界各门店的分品牌销售数据。</li>
+  </ol>
+</section>
+
+<footer>
+  <div>数据基准 2026-12-05 · 实盘抓取为京东登录态搜索结果，仅代表抓取时点 · 价格与「已售」随促销波动</div>
+  <div style="margin-top:8px">研究文件：01 五粮液 · 02 泸州老窖 · 03 郎酒 · 04 舍得 · 05 京东渠道机制 · 06 第三方数据与方法论</div>
+</footer>
+</div>
